@@ -1,0 +1,25 @@
+/* ---------- process ---------- */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.process-cell {
+  padding: 34px 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.process-cell:nth-child(3n) { border-right: none; }
+.process-cell .pn {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+.process-cell h3 { font-family: var(--display); font-size: 1.2rem; margin-bottom: 10px; }
+.process-cell p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+@media (max-width: 720px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .process-cell { border-right: none; }
+}

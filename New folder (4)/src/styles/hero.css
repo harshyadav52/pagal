@@ -1,0 +1,60 @@
+/* ---------- hero ---------- */
+.hero {
+  padding: 90px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: end;
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.eyebrow .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 9vw, 6.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+.hero-role {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-top: 26px;
+  line-height: 1.6;
+}
+.hero-actions { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  padding: 14px 24px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-solid { background: var(--accent); color: var(--accent-ink); }
+.btn-solid:hover { background: var(--accent-hover); }
+.btn-line { border: 1px solid var(--line); color: var(--ink); }
+.btn-line:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-art { display: flex; justify-content: center; align-self: end; }
+.hero-art img { width: min(100%, 440px); height: auto; display: block; }
+.hero-copy { padding-bottom: 24px; }
+@media (max-width: 900px) {
+  .hero-art { order: -1; }
+  .hero-art img { width: min(72%, 340px); }
+}

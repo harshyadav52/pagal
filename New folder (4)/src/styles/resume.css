@@ -1,0 +1,22 @@
+/* ---------- resume buttons + card ---------- */
+button.btn { cursor: pointer; }
+button.btn-line { background: none; }
+.nav-resume { border: 0; background: var(--bg); cursor: pointer; }
+
+
+.resume-card {
+  margin-top: 56px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--accent-tint);
+}
+.resume-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin-bottom: 6px; }
+.resume-card p { color: var(--muted); font-size: 0.9rem; }
+.resume-card-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.contact-resume { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }

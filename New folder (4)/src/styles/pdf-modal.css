@@ -1,0 +1,108 @@
+/* ---------- pdf modal ---------- */
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.pdf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  z-index: 200;
+  animation: modalFade 0.2s ease both;
+}
+.pdf-modal {
+  width: min(980px, 100%);
+  height: min(88vh, 920px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--modal-shadow);
+}
+.pdf-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  gap: 16px;
+}
+.pdf-modal-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-modal-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.pdf-modal-open { white-space: nowrap; transition: color 0.15s; }
+.pdf-modal-open:hover { color: var(--accent); }
+.pdf-modal-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink);
+  transition: border-color 0.15s, color 0.15s;
+}
+.pdf-modal-close:hover { border-color: var(--accent); color: var(--accent); }
+/* scrolling PDF viewer: pages stack vertically, each fitted to the modal width */
+.pdf-scroll {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--viewer-bg);
+  outline: none;
+  overscroll-behavior: contain;
+}
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+.pdf-page {
+  flex-shrink: 0;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+.pdf-page-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pdf-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.pdf-status a { color: var(--accent); }
+@media (max-width: 720px) {
+  .pdf-modal-backdrop { padding: 0; }
+  .pdf-modal { width: 100%; height: 100%; border-radius: 0; }
+  .pdf-pages { padding: 10px; gap: 10px; }
+}

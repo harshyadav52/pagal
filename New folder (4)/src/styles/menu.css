@@ -1,0 +1,30 @@
+/* ---------- mobile menu (nav collapses on small screens) ---------- */
+.menu-toggle {
+  display: none; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--ink);
+}
+.menu-toggle span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.2s; }
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  padding: 8px 24px 26px; background: var(--bg); border-bottom: 1px solid var(--line);
+  box-shadow: var(--modal-shadow);
+  visibility: hidden; opacity: 0; transform: translateY(-10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.mobile-menu.is-open { visibility: visible; opacity: 1; transform: none; }
+.mobile-menu nav { display: flex; flex-direction: column; }
+.mobile-menu nav a {
+  font-family: var(--display); font-size: 1.6rem; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.mobile-menu nav a.is-active { color: var(--accent); }
+.mobile-menu-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .menu-toggle { display: flex; }
+  .mobile-menu { display: block; }
+  .nav-resume { display: none; }
+}

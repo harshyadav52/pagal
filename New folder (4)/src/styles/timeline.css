@@ -1,0 +1,21 @@
+/* ---------- timeline ---------- */
+.timeline-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 26px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.timeline-row:first-child { border-top: none; }
+.timeline-period { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding-top: 4px; }
+.timeline-row h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin-bottom: 6px; }
+.timeline-role { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+.timeline-row li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+  padding-left: 16px;
+  position: relative;
+}
+.timeline-row li::before { content: '/'; position: absolute; left: 0; color: var(--accent); }
+@media (max-width: 600px) { .timeline-row { grid-template-columns: 1fr; gap: 8px; } }

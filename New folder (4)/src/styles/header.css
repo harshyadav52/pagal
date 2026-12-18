@@ -1,0 +1,94 @@
+/* ---------- header (neumorphic) ---------- */
+/* Soft-UI tokens (--neu-*) live in base.css so they switch with the theme */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+}
+
+.neu-raised {
+  background: var(--neu-surface);
+  box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  transition: box-shadow 0.2s ease;
+}
+.brand span { color: var(--accent); }
+
+nav.links {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 18px;
+}
+nav.links a {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  padding: 9px 18px;
+  border-radius: 12px;
+  transition: color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+nav.links a:hover { color: var(--ink); }
+/* pressed-in look for the current section */
+nav.links a.is-active {
+  color: var(--accent);
+  background: var(--bg);
+  box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+}
+
+.nav-actions { display: flex; align-items: center; gap: 14px; }
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--ink);
+  transition: color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.theme-toggle:hover { color: var(--accent); }
+
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 13px 22px;
+  border-radius: 14px;
+  color: var(--ink);
+  transition: color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.nav-cta:hover { color: var(--accent); }
+
+/* pressed state for the standalone buttons */
+.brand:active,
+.theme-toggle:active,
+.nav-cta:active {
+  background: var(--bg);
+  box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+}
+
+@media (max-width: 720px) {
+  nav.links { display: none; }
+  .nav-row { padding: 14px 0 18px; }
+}
